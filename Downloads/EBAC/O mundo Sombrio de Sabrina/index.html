@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Mundo Sombrio de Sabrina</title>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a0f;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* LISTRAS NO FUNDO (continua igual) */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(139,0,0,0.1) 2px,
+                rgba(139,0,0,0.1) 4px
+            );
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .topo {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 18px 30px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(179, 0, 0, 0.3);
+        }
+
+        .topo-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topo img {
+            height: 70px;
+            width: auto;
+        }
+
+        .menu a {
+            color: #ffffff;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .menu a:hover {
+            color: #b30000;
+        }
+
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('src/images/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            filter: brightness(0.45);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(0,0,0,0.85) 0%,
+                rgba(0,0,0,0.5) 50%,
+                rgba(0,0,0,0.85) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Creepster', cursive;
+            font-size: 5.2rem;
+            margin-bottom: 20px;
+            text-shadow: 4px 4px 12px rgba(0,0,0,0.9);
+            color: #ffffff;
+            letter-spacing: 4px;
+        }
+
+        .hero h1 span {
+            color: #cc0000;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 35px;
+            color: #ffffff;
+            background: rgba(0,0,0,0.4);
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 50px;
+        }
+
+        .btn {
+            padding: 12px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 10px;
+            display: inline-block;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #b30000;
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #8b0000;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(0,0,0,0.6);
+            border: 2px solid #b30000;
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(179,0,0,0.2);
+            transform: translateY(-2px);
+        }
+
+        .sobre {
+            padding: 100px 30px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #141414 100%);
+            position: relative;
+            z-index: 1;
+        }
+
+        .sobre-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .sobre-texto {
+            flex: 1;
+            background: rgba(0,0,0,0.6);
+            padding: 30px;
+            border-radius: 20px;
+            border-left: 3px solid #b30000;
+            position: relative;
+            z-index: 2;
+        }
+
+        .sobre-texto h2 {
+            font-family: 'Creepster', cursive;
+            font-size: 2.8rem;
+            color: #cc0000;
+            margin-bottom: 25px;
+        }
+
+        .sobre-texto p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: #f0f0f0;
+            font-size: 1rem;
+        }
+
+        .info {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            background: rgba(179,0,0,0.2);
+            padding: 8px 20px;
+            border-radius: 30px;
+            border-left: 2px solid #b30000;
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .sobre-imagem {
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .sobre-imagem img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        /* SEÇÃO PERSONAGENS - SÓ MUDEI A COR DO FUNDO PARA PRETO LISO */
+        .personagens {
+            padding: 100px 30px;
+            background: #000000;
+            position: relative;
+            z-index: 2;
+        }
+
+        .personagens h2 {
+            text-align: center;
+            font-family: 'Creepster', cursive;
+            font-size: 2.8rem;
+            color: #cc0000;
+            margin-bottom: 15px;
+        }
+
+        .personagens > p {
+            text-align: center;
+            margin-bottom: 60px;
+            color: #cccccc;
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        .card {
+            background: rgba(20, 20, 20, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid rgba(179,0,0,0.25);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #b30000;
+        }
+
+        .card-img {
+            height: 350px;
+            overflow: hidden;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .card:hover .card-img img {
+            transform: scale(1.05);
+        }
+
+        .card h3 {
+            padding: 20px 20px 10px;
+            color: #cc0000;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            padding: 0 20px 25px;
+            color: #e0e0e0;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .rodape {
+            background: #000000;
+            padding: 70px 30px 30px;
+            text-align: center;
+            border-top: 1px solid rgba(179,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .rodape img {
+            height: 80px;
+            width: auto;
+            margin-bottom: 20px;
+        }
+
+        .rodape p {
+            color: #cc0000;
+            font-style: italic;
+            font-size: 1rem;
+        }
+
+        .social {
+            margin: 30px 0;
+        }
+
+        .social a {
+            color: #b30000;
+            font-size: 28px;
+            margin: 0 15px;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .social a:hover {
+            color: #ffffff;
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            color: #5a5a5a;
+            font-size: 12px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 768px) {
+            .topo-content {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .topo img {
+                height: 55px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .sobre-container {
+                flex-direction: column;
+            }
+            
+            .menu a {
+                margin: 0 12px;
+                font-size: 14px;
+            }
+            
+            .rodape img {
+                height: 65px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topo">
+        <div class="topo-content">
+           
+            <div class="menu">
+                <a href="#home">INÍCIO</a>
+                <a href="#sobre">SOBRE</a>
+                <a href="#personagens">PERSONAGENS</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>O MUNDO SOMBRIO<br><span>DE SABRINA</span></h1>
+            <p>⚡ O CAOS ESTÁ CHEGANDO ⚡</p>
+            <a href="#" class="btn btn-primary">ASSISTIR AGORA</a>
+            <a href="#" class="btn btn-secondary">TRAILER</a>
+        </div>
+    </div>
+
+    <div id="sobre" class="sobre">
+        <div class="sobre-container">
+            <div class="sobre-texto">
+                <h2>SOBRE A SÉRIE</h2>
+                <p>Sabrina Spellman é uma jovem bruxa que tenta equilibrar sua vida dupla: ser uma estudante comum e herdeira do trono do inferno. No aniversário de 16 anos, ela precisa fazer uma escolha crucial entre o mundo dos mortais e o mundo das trevas.</p>
+                <p>Enquanto lida com as pressões da escola, relacionamentos e sua herança sombria, Sabrina descobre que está no centro de uma profecia que pode mudar o destino de todos os reinos.</p>
+                <div class="info">
+                    <div class="info-item">📅 2018 - 2020</div>
+                    <div class="info-item">⭐ 4 Temporadas</div>
+                    <div class="info-item">📺 Netflix</div>
+                    <div class="info-item">🩸 +18</div>
+                </div>
+            </div>
+            <div class="sobre-imagem">
+                <img src="images/imglogo2.jpg" alt="Sabrina" onerror="this.src='https://via.placeholder.com/500x600/1a0a0a/8B0000?text=SABRINA'">
+            </div>
+        </div>
+    </div>
+
+    <div id="personagens" class="personagens">
+        <h2>PERSONAGENS</h2>
+        <p>CONHEÇA OS SERVOS DO CAOS</p>
+        
+        <div class="grid">
+            <div class="card">
+                <div class="card-img">
+                    <img src="images/Sabrina.jpg"Sabrina" onerror="this.src='https://via.placeholder.com/300x400/1a0a0a/8B0000?text=SABRINA'">
+                </div>
+                <h3>Sabrina Spellman</h3>
+                <p>Meia-bruxa e meia-mortal, Sabrina vive dividida entre dois mundos enquanto enfrenta seu destino sombrio como possível rainha do Inferno. Determinada e rebelde, ela desafia tradições para proteger quem ama</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-img">
+                    <img src="images/Harvey.jpg" alt="Harvey" onerror="this.src='https://via.placeholder.com/300x400/1a0a0a/8B0000?text=HARVEY'">
+                </div>
+                <h3>Harvey Kinkle</h3>
+                <p>Um jovem gentil e leal, Harvey começa como o típico namorado humano, mas acaba mergulhando em um universo de horror e magia. Sua inocência é colocada à prova conforme descobre a verdade sobre Sabrina.</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-img">
+                    <img src="images/Ambrose.jpg" alt="Ambrose" onerror="this.src='https://via.placeholder.com/300x400/1a0a0a/8B0000?text=AMBROSE'">
+                </div>
+                <h3>Ambrose Spellman</h3>
+                <p>Primo de Sabrina, Ambrose é um bruxo extremamente inteligente, com vasto conhecimento oculto e um passado misterioso. Sarcástico e sofisticado, ele serve como conselheiro e aliado estratégico.</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-img">
+                    <img src="images/Zelda.jpg" alt="Zelda" onerror="this.src='https://via.placeholder.com/300x400/1a0a0a/8B0000?text=ZELDA'">
+                </div>
+                <h3>Zelda Spellman</h3>
+                <p>Rigorosa e devota, Zelda segue fielmente as tradições da Igreja da Noite, valorizando disciplina e poder. Apesar da postura fria, demonstra um amor profundo pela família.</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-img">
+                    <img src="images/Hilda.jpg" alt="Hilda" onerror="this.src='https://via.placeholder.com/300x400/1a0a0a/8B0000?text=HILDA'">
+                </div>
+                <h3>Hilda Spellman</h3>
+                <p>Doce e acolhedora, Hilda equilibra a rigidez de Zelda com sua natureza gentil e empática. Talentosa com poções, ela usa sua bondade como força — mesmo em meio à escuridão.</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-img">
+                    <img src="images/Nick.jpg" alt="Nick" onerror="this.src='https://via.placeholder.com/300x400/1a0a0a/8B0000?text=NICK'">
+                </div>
+                <h3>Nicholas Scratch</h3>
+                <p>Carismático e enigmático, Nick é um bruxo talentoso que se aproxima de Sabrina por interesses maiores. Entre sedução e lealdade, seu papel evolui de aliado a algo mais complexo..</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="rodape">
+        <img src="images/logorodape.jpg" alt="Logo" onerror="this.src='https://via.placeholder.com/200x80/8B0000/white?text=CAOS'">
+        <p>✧ ENTRE NA ESCURIDÃO E ABRACE O CAOS. ✧</p>
+        <div class="social">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <div class="copyright">
+            <p>© O Mundo Sombrio de Sabrina. Todos os direitos reservados.</p>
+        </div>
+    </div>
+
+</body>
+</html>

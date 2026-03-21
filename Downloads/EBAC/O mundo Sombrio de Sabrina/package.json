@@ -1,0 +1,20 @@
+{
+  "name": "sabrina-landing-page",
+  "version": "1.0.0",
+  "description": "Landing page do Mundo Sombrio de Sabrina",
+  "scripts": {
+    "build": "gulp",
+    "dev": "gulp watch",
+    "start": "gulp watch"
+  },
+  "devDependencies": {
+    "gulp": "^4.0.2",
+    "gulp-sass": "^5.1.0",
+    "gulp-uglify": "^3.0.2",
+    "gulp-concat": "^2.6.1",
+    "sass": "^1.69.0"
+  },
+  "dependencies": {
+    "gulp-sourcemaps": "^3.0.0"
+  }
+}
